@@ -1,0 +1,52 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-annotation);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--infection);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px var(--infection-glow));
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: draw var(--dur-draw) var(--ease-out) forwards;
+}
+
+.head {
+  animation-delay: calc(var(--dur-draw) - 120ms);
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation-duration: 160ms;
+}
+
+.label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  fill: var(--infection-ink);
+  opacity: 0;
+  animation: appear var(--dur-slow) var(--ease-out) forwards;
+  animation-delay: calc(var(--dur-draw) - 200ms);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}

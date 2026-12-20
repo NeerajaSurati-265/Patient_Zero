@@ -1,0 +1,30 @@
+# Node
+node_modules/
+dist/
+dist-static/
+web/src/graphql/generated/*.tmp
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# Generated data
+data/
+*.db
+*.db-journal
+web/public/static-data/
+# Test output
+test-results/
+playwright-report/
+blob-report/
+coverage/
+web/e2e/.auth/
+# Env / OS
+.env
+.env.*
+.DS_Store
+*.log
+.run/
+web/perf-out/

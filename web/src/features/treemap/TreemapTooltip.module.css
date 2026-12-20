@@ -1,0 +1,101 @@
+.tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-tooltip);
+  width: 300px;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  background: var(--paper-raised);
+  border: var(--hairline) solid var(--rule-strong);
+  box-shadow: var(--shadow-tooltip);
+  pointer-events: none;
+  font-size: var(--text-xs);
+  visibility: hidden;
+  will-change: transform;
+}
+
+.visible {
+  visibility: visible;
+}
+
+.tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  border-bottom: var(--hairline) dashed var(--rule);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.status {
+  padding: 0 5px;
+  border: var(--hairline) solid var(--rule-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.status[data-status='ENCRYPTED'] {
+  background: var(--infection);
+  border-color: var(--infection);
+  color: var(--on-infection);
+}
+
+.path {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  word-break: break-all;
+  color: var(--ink);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 2px var(--space-2);
+  margin: 0;
+}
+
+.rows dt {
+  color: var(--ink-3);
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.bar {
+  position: relative;
+  height: 6px;
+  margin-top: 4px;
+  background: var(--paper-sunk);
+  border: var(--hairline) solid var(--rule);
+}
+
+.barFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink-2);
+}
+
+.barFill[data-hot='true'] {
+  background: var(--infection);
+}
+
+.barMark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: calc(7.9 / 8 * 100%);
+  width: 1px;
+  background: var(--infection);
+}

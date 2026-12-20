@@ -1,0 +1,202 @@
+"""Per-snapshot numbers for the anomaly chart."""
+type Anomaly {
+  snapshot: Snapshot!
+  changedCount: Int!
+  modifiedCount: Int!
+  addedCount: Int!
+  deletedCount: Int!
+  encryptedCount: Int!
+  newlyEncryptedCount: Int!
+  avgEntropy: Float!
+  entropyDelta: Float!
+}
+
+type CaseSummary {
+  snapshot: Snapshot!
+  filesAffected: Int!
+  bytesEncrypted: Float!
+  foldersInfected: Int!
+  foldersTotal: Int!
+  departments: [DepartmentStatus!]!
+  hoursSinceFirstInfection: Float
+  verdict: String!
+}
+
+type DatasetInfo {
+  fileCount: Int!
+  nodeCount: Int!
+  snapshotCount: Int!
+  seed: Int!
+}
+
+"""Date with time (isoformat)"""
+scalar DateTime
+
+type DepartmentStatus {
+  name: String!
+  fileCount: Int!
+  encryptedCount: Int!
+}
+
+type FileConnection {
+  edges: [FileEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type FileEdge {
+  cursor: String!
+  node: FileNode!
+}
+
+"""A file as it exists in one snapshot."""
+type FileNode {
+  nodeId: Int!
+  path: String!
+  name: String!
+  folder: String!
+  department: String
+  size: Float!
+  entropy: Float!
+  status: FileStatus!
+  modifiedAt: DateTime
+  modifiedBy: String
+}
+
+"""What happened to a file in a snapshot."""
+enum FileStatus {
+  CLEAN
+  MODIFIED
+  ADDED
+  DELETED
+  ENCRYPTED
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+"""The first encrypted file and how the infection spread."""
+type PatientZero {
+  file: FileNode!
+  firstSeenSnapshot: Snapshot!
+  actor: String!
+  process: String
+  infectedAt: DateTime!
+  spread: [SpreadStep!]!
+}
+
+type Query {
+  """All snapshots, oldest first."""
+  snapshots: [Snapshot!]!
+  snapshot(id: ID!): Snapshot
+  datasetInfo: DatasetInfo!
+
+  """Per-snapshot change and entropy numbers for the chart."""
+  anomalies: [Anomaly!]!
+
+  """Static tree structure. Fetch once, then cache."""
+  treeStructure: TreeStructure!
+
+  """Compact columnar treemap payload for one snapshot."""
+  tree(snapshotId: ID!): TreeBlob!
+  diff(fromId: ID!, toId: ID!): SnapshotDiff!
+
+  """Detected from the data: the earliest encrypted file."""
+  patientZero: PatientZero
+
+  """Latest snapshot taken before the first encryption."""
+  lastCleanSnapshot: Snapshot
+  restorePreview(snapshotId: ID!): RestorePreview!
+  caseSummary(snapshotId: ID!): CaseSummary!
+}
+
+"""What restoring a snapshot would recover and lose."""
+type RestorePreview {
+  snapshot: Snapshot!
+  isClean: Boolean!
+  isRecommended: Boolean!
+  filesRecovered: Int!
+  bytesRecovered: Float!
+  legitChangesLost: Int!
+  infectedRemaining: Int!
+
+  """
+  Encrypted files created after this snapshot, so it holds no copy of them.
+  """
+  createdAfterAndEncrypted: Int!
+  legitChangesLostSample: [FileNode!]!
+  reasoning: [String!]!
+}
+
+"""One daily backup snapshot."""
+type Snapshot {
+  id: ID!
+  day: Int!
+  takenAt: DateTime!
+  fileCount: Int!
+  totalBytes: Float!
+  changedCount: Int!
+  encryptedCount: Int!
+  avgEntropy: Float!
+  isClean: Boolean!
+}
+
+type SnapshotDiff {
+  fromSnapshot: Snapshot!
+  toSnapshot: Snapshot!
+  added: Int!
+  modified: Int!
+  deleted: Int!
+  encrypted: Int!
+
+  """Changed files, Relay-style cursor pagination, path order."""
+  files(status: FileStatus = null, first: Int! = 50, after: String = null): FileConnection!
+}
+
+type SpreadStep {
+  snapshot: Snapshot!
+  newlyInfectedFolders: [String!]!
+  newlyInfectedCount: Int!
+  infectedCount: Int!
+  infectedBytes: Float!
+}
+
+"""Per-snapshot columns for the treemap, aligned with TreeStructure."""
+type TreeBlob {
+  snapshotId: ID!
+  count: Int!
+
+  """base64 Float32Array: bytes (0 = absent)"""
+  size: String!
+
+  """base64 Uint8Array: entropy x 32"""
+  entropy: String!
+
+  """
+  base64 Uint8Array: 0 clean, 1 modified, 2 added, 3 deleted, 4 encrypted
+  """
+  status: String!
+
+  """base64 Uint32Array: epoch seconds"""
+  modifiedAt: String!
+
+  """base64 Uint8Array: user index, 255 = none"""
+  modifiedBy: String!
+}
+
+"""Static file-tree structure, fetched once per session."""
+type TreeStructure {
+  count: Int!
+  paths: [String!]!
+
+  """base64 Int32Array: parent index, -1 for root"""
+  parent: String!
+
+  """base64 Uint8Array: 1 for folders"""
+  isDir: String!
+
+  """user names, indexed by modifiedBy"""
+  users: [String!]!
+}

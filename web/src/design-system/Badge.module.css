@@ -1,0 +1,39 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 1px var(--space-2);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-1);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.infection {
+  border-color: var(--infection);
+  background: var(--infection);
+  color: var(--on-infection);
+  box-shadow: 0 0 10px var(--infection-glow);
+}
+
+.ok {
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+.warn {
+  border-color: var(--tm-modified);
+  background: var(--warn-wash);
+  color: var(--ink);
+}
+
+.dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}

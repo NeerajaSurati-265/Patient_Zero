@@ -1,0 +1,29 @@
+[project]
+name = "patient-zero"
+version = "0.1.0"
+description = "Visual ransomware forensics for backup snapshots (synthetic data)"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.0",
+  "pyyaml>=6.0",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "strawberry-graphql>=0.240",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
+ai = ["anthropic>=0.40"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".venv", "web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["generator/tests", "api/tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx`"]

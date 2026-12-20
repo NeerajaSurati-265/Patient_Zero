@@ -1,0 +1,15 @@
+# Patient Zero synthetic dataset. Every value can be overridden on the CLI,
+# e.g. python -m generator.simulate --files 100000 --days 30 --seed 42
+n_files: 100000          # files present on day 1
+n_days: 30               # one snapshot per day
+attack_day: 19           # first day with encryption (1-based)
+seed: 42
+start_date: "2026-11-12" # day 1
+snapshot_hour: 23        # snapshots are taken at 23:00 UTC
+spread_rate: 1.15        # steepness of the logistic infection curve
+spread_midpoint: 3.0     # attack-day offset where half of the reachable files are hit
+spread_cap: 0.9          # share of files the attack reaches before it is "contained"
+actor: "dana.k"
+process: "invoice_viewer.exe → cryptor.dll"
+patient_zero_time: "04:12:07"
+out: "data/patient_zero.db"

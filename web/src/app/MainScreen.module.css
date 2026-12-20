@@ -1,0 +1,81 @@
+.app {
+  display: grid;
+  grid-template-rows: var(--header-h) 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(340px, 3fr);
+  grid-template-rows: minmax(0, 1fr) var(--timeline-h);
+  gap: var(--space-3) var(--space-5);
+  min-height: 0;
+  padding: var(--space-3) var(--space-5) 0;
+}
+
+.treemap {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.casefile {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.timeline {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 70vh auto var(--timeline-h);
+  }
+
+  .treemap,
+  .casefile,
+  .timeline {
+    grid-column: 1;
+  }
+
+  .treemap {
+    grid-row: 1;
+  }
+
+  .timeline {
+    grid-row: 2;
+  }
+
+  .casefile {
+    grid-row: 3;
+    min-height: 640px;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-2);
+  top: -40px;
+  z-index: var(--z-popover);
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip:focus {
+  top: var(--space-2);
+}

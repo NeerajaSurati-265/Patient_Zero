@@ -1,0 +1,179 @@
+/*
+ * Patient Zero design tokens.
+ * Light theme "Field notes": warm paper, ink, one vermilion.
+ * Dark theme "Lightbox": charcoal, glowing specimens, hot red-orange.
+ * Components read only these variables; no raw colour values elsewhere.
+ */
+
+:root {
+  /* type */
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-2xs: 0.625rem; /* 10px — specimen labels */
+  --text-xs: 0.6875rem; /* 11px */
+  --text-sm: 0.75rem; /* 12px — body data */
+  --text-md: 0.8125rem; /* 13px */
+  --text-lg: 1rem; /* 16px */
+  --text-xl: 1.375rem; /* 22px — serif headings */
+  --text-2xl: 1.875rem; /* 30px */
+  --text-3xl: 2.625rem; /* 42px — big serif numbers */
+
+  --leading-tight: 1.1;
+  --leading-normal: 1.45;
+  --tracking-label: 0.08em;
+
+  /* space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* radius — mostly square, like paper */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-pill: 999px;
+
+  /* lines */
+  --hairline: 1px;
+  --rule-heavy: 2px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --dur-draw: 900ms;
+
+  /* z-index */
+  --z-base: 0;
+  --z-canvas-overlay: 2;
+  --z-tooltip: 30;
+  --z-annotation: 40;
+  --z-header: 50;
+  --z-popover: 60;
+
+  /* layout */
+  --header-h: 56px;
+  --timeline-h: 168px;
+  --casefile-w: 30%;
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --paper: #f3efe6;
+  --paper-raised: #f8f5ee;
+  --paper-sunk: #e9e3d6;
+  --paper-grid: rgb(27 26 23 / 0.05);
+  --ink: #1b1a17;
+  --ink-2: #47443d;
+  --ink-3: #66625a;
+  --rule: #cdc5b4;
+  --rule-strong: #1b1a17;
+  --focus: #1b1a17;
+
+  --infection: #d7261e;
+  --infection-ink: #b51f18; /* vermilion as text on paper (AA) */
+  --infection-wash: rgb(215 38 30 / 0.1);
+  --infection-glow: transparent;
+  --on-infection: #fffaf2;
+
+  --warn-wash: rgb(201 151 62 / 0.16);
+  --ok-ink: #2f5a52;
+
+  /* treemap specimens */
+  --tm-clean-0: #5f8c83;
+  --tm-clean-1: #79a097;
+  --tm-clean-2: #93b2a9;
+  --tm-clean-3: #8c9a92;
+  --tm-modified: #d2a04a;
+  --tm-added: #a9b77c;
+  --tm-deleted: #d8d0bf;
+  --tm-deleted-hatch: #9a907e;
+  --tm-encrypted: #d7261e;
+  --tm-frame: #e2dbcb;
+  --tm-frame-alt: #d9d1bf;
+  --tm-header: #ebe5d8;
+  --tm-label: #2e2c27;
+  --tm-gap: #f3efe6;
+  --tm-entropy-0: #b9cbc3;
+  --tm-entropy-1: #93b2a9;
+  --tm-entropy-2: #6f978e;
+  --tm-entropy-3: #4f7471;
+  --tm-entropy-4: #5d6a72;
+  --tm-entropy-5: #8a7a5a;
+  --tm-entropy-6: #b88a45;
+  --tm-entropy-7: #c46a35;
+  --tm-hover: #1b1a17;
+  --tm-pulse: #d7261e;
+
+  --chart-bar: #a39b89;
+  --chart-bar-weekend: #c7bfad;
+  --chart-line: #1b1a17;
+  --stamp: #b51f18;
+  --stain: rgb(215 38 30 / 0.85);
+  --shadow-tooltip: 0 1px 0 rgb(27 26 23 / 0.08), 0 6px 18px rgb(27 26 23 / 0.12);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #121212;
+  --paper-raised: #1a1a19;
+  --paper-sunk: #0c0c0c;
+  --paper-grid: rgb(236 232 223 / 0.035);
+  --ink: #ece8df;
+  --ink-2: #bdb8ad;
+  --ink-3: #96918a;
+  --rule: #33312d;
+  --rule-strong: #ece8df;
+  --focus: #ff6a4d;
+
+  --infection: #ff4a2e;
+  --infection-ink: #ff7a61;
+  --infection-wash: rgb(255 74 46 / 0.14);
+  --infection-glow: rgb(255 74 46 / 0.55);
+  --on-infection: #140504;
+
+  --warn-wash: rgb(214 170 88 / 0.14);
+  --ok-ink: #8fc2b6;
+
+  --tm-clean-0: #3f6f68;
+  --tm-clean-1: #4f8279;
+  --tm-clean-2: #62968c;
+  --tm-clean-3: #55675f;
+  --tm-modified: #c9a04f;
+  --tm-added: #8ea468;
+  --tm-deleted: #2a2926;
+  --tm-deleted-hatch: #5c574e;
+  --tm-encrypted: #ff4a2e;
+  --tm-frame: #1d1d1c;
+  --tm-frame-alt: #232322;
+  --tm-header: #1f1f1e;
+  --tm-label: #d9d4c9;
+  --tm-gap: #121212;
+  --tm-entropy-0: #2c4a46;
+  --tm-entropy-1: #3f6f68;
+  --tm-entropy-2: #55897f;
+  --tm-entropy-3: #6fa196;
+  --tm-entropy-4: #7d8c94;
+  --tm-entropy-5: #9d8a62;
+  --tm-entropy-6: #c79a4f;
+  --tm-entropy-7: #e0793c;
+  --tm-hover: #ece8df;
+  --tm-pulse: #ff4a2e;
+
+  --chart-bar: #5a5650;
+  --chart-bar-weekend: #3d3b37;
+  --chart-line: #ece8df;
+  --stamp: #ff6a4d;
+  --stain: rgb(255 74 46 / 0.8);
+  --shadow-tooltip: 0 0 0 1px rgb(236 232 223 / 0.08), 0 8px 24px rgb(0 0 0 / 0.5);
+}

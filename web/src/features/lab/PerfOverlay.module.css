@@ -1,0 +1,53 @@
+.overlay {
+  position: fixed;
+  right: var(--space-3);
+  bottom: calc(var(--timeline-h) + var(--space-3));
+  z-index: var(--z-popover);
+  width: 300px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-2xs);
+  box-shadow: var(--shadow-tooltip);
+}
+
+.overlay h2 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+
+.overlay table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.overlay th,
+.overlay td {
+  padding: 2px 4px;
+  text-align: right;
+}
+
+.overlay th:first-child,
+.overlay td:first-child {
+  text-align: left;
+}
+
+.overlay thead th {
+  color: var(--rule);
+  font-weight: 400;
+}
+
+.overlay button {
+  margin-top: var(--space-2);
+  padding: 3px 8px;
+  border: 1px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.result {
+  margin-top: var(--space-2);
+}
